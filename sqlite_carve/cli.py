@@ -17,6 +17,10 @@ def build_parser():
                         help="only look at this table, can be repeated")
     parser.add_argument("--min-length", type=int, default=6,
                         help="shortest text run to report, default 6")
+    parser.add_argument("--min-score", type=int, default=1,
+                        help="minimum score to filter weak table matches, default 1")
+    parser.add_argument("--page-size", type=int, default=0,
+                        help="force a specific page size instead of detecting it")
     parser.add_argument("--limit", type=int, default=0,
                         help="stop after this many rows and strings, 0 means all")
     parser.add_argument("--rows-only", action="store_true", help="skip the text output")
