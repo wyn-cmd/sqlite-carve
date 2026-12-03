@@ -160,6 +160,9 @@ class Database:
         return pages
 
     def page_bytes(self, page_no):
+        if page_no < 1:
+            # page numbers are 1-based; 0 or negative would read the wrong bytes
+            raise ValueError("page number must be at least 1, got %r" % (page_no,))
         base = (page_no - 1) * self.page_size
         return self.data[base:base + self.page_size]
 
