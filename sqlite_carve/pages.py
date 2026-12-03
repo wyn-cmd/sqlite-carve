@@ -84,10 +84,14 @@ class PageView:
         # sqlite spills part of a large record onto overflow pages, this is how
         # many payload bytes stay in the cell on this page
         usable = self.usable
+        if usable <= 0:
+            return 0
         if self.type == LEAF_TABLE:
             max_local = usable - 35
         else:
             max_local = ((usable - 12) * 64 // 255) - 23
+        # keep max_local from going negative
+        max_local = max(max_local, 0)
         if payload_size <= max_local:
             return payload_size, False
         min_local = ((usable - 12) * 32 // 255) - 23
