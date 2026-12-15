@@ -146,6 +146,8 @@ class Database:
         guard = 0
         while trunk and guard < 100000:
             guard += 1
+            if trunk in pages or trunk > self.page_count:
+                break
             base = (trunk - 1) * self.page_size
             if base + 8 > len(self.data):
                 break
@@ -155,8 +157,11 @@ class Database:
                 slot = base + 8 + 4 * i
                 if slot + 4 > len(self.data):
                     break
+                if slot + 4 > base + self.usable:
+                    break
                 pages.add(int.from_bytes(self.data[slot:slot + 4], "big"))
             trunk = int.from_bytes(self.data[base:base + 4], "big")
+        pages = {p for p in pages if 1 <= p <= self.page_count}
         return pages
 
     def page_bytes(self, page_no):
